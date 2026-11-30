@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Complaint Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #123b5d;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #dbeafe;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px #0001;
+        }
+
+        .stat-card h2 {
+            color: #087e8b;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px #0001;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #123b5d;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            background: #087e8b;
+            color: white;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 18px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #065f68;
+        }
+
+        .complaint {
+            border: 1px solid #e2e8f0;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .complaint p {
+            margin: 8px 0;
+        }
+
+        .priority {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        .status {
+            color: #087e8b;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Complaint Management System</h1>
+    <p>Report Problems. Improve Your Community.</p>
+</header>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2 id="total">0</h2>
+            <p>Total Complaints</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="pending">0</h2>
+            <p>Pending Complaints</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="resolved">0</h2>
+            <p>Resolved Complaints</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Submit a Complaint</h2>
+
+        <form id="complaintForm">
+
+            <label>Citizen Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label>Location</label>
+            <input type="text" id="location"
+                   placeholder="Enter your location" required>
+
+            <label>Complaint Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Garbage">Garbage Collection</option>
+                <option value="Water">Water Leakage</option>
+                <option value="Road">Road Damage</option>
+                <option value="Streetlight">Streetlight Problem</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Complaint Description</label>
+            <textarea id="description"
+                placeholder="Describe your problem..."
+                required></textarea>
+
+            <button type="submit">Submit Complaint</button>
+
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Complaint Dashboard</h2>
+        <div id="complaintList">
+            <p>No complaints submitted yet.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Smart Complaint Management System | 2026</p>
+</footer>
+
+<script>
+
+    let complaints = [];
+    let complaintNumber = 1;
+
+    const form = document.getElementById("complaintForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const location = document.getElementById("location").value;
+        const category = document.getElementById("category").value;
+        const description = document.getElementById("description").value;
+
+        let priority = "Medium";
+
+        if (category === "Water" || category === "Road") {
+            priority = "High";
+        }
+
+        const complaint = {
+            id: complaintNumber++,
+            name,
+            location,
+            category,
+            description,
+            priority,
+            status: "Pending"
+        };
+
+        complaints.push(complaint);
+
+        displayComplaints();
+        updateStats();
+
+        form.reset();
+
+        alert("Complaint submitted successfully!");
+    });
+
+    function displayComplaints() {
+
+        const list = document.getElementById("complaintList");
+
+        list.innerHTML = "";
+
+        complaints.forEach(function(c) {
+
+            const item = document.createElement("div");
+            item.className = "complaint";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Complaint #" + c.id;
+
+            const details = document.createElement("p");
+            details.textContent = "Citizen: " + c.name +
+                " | Location: " + c.location;
+
+            const type = document.createElement("p");
+            type.textContent = "Category: " + c.category;
+
+            const desc = document.createElement("p");
+            desc.textContent = "Description: " + c.description;
+
+            const priority = document.createElement("p");
+            priority.className = "priority";
+            priority.textContent = "Priority: " + c.priority;
+
+            const status = document.createElement("p");
+            status.className = "status";
+            status.textContent = "Status: " + c.status;
+
+            const resolveBtn = document.createElement("button");
+            resolveBtn.textContent = "Mark as Resolved";
+
+            resolveBtn.addEventListener("click", function() {
+                c.status = "Resolved";
+                displayComplaints();
+                updateStats();
+            });
+
+            item.append(
+                heading, details, type, desc,
+                priority, status, resolveBtn
+            );
+
+            list.appendChild(item);
+        });
+    }
+
+    function updateStats() {
+
+        document.getElementById("total").textContent =
+            complaints.length;
+
+        document.getElementById("pending").textContent =
+            complaints.filter(c => c.status === "Pending").length;
+
+        document.getElementById("resolved").textContent =
+            complaints.filter(c => c.status === "Resolved").length;
+    }
+
+</script>
+
+</body>
+</html>
