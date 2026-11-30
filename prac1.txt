@@ -1,0 +1,21 @@
+A citizen opens the website.
+
+
+
+The citizen enters their name, location, and complaint details.
+
+
+
+JavaScript processes the submitted information.
+
+
+
+The complaint appears on the dashboard.
+
+
+
+The system assigns a basic priority based on the category.
+
+
+
+An administrator can mark the complaint as resolved.
