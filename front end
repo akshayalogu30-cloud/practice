@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Detection Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>🌦 WeatherApp</h2>
+        <nav>
+            <a class="active">🏠 Dashboard</a>
+            <a>🌤 Weather</a>
+            <a>📊 Analytics</a>
+            <a>⚙ Settings</a>
+        </nav>
+        <p class="side-footer">Weather Monitoring System</p>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <div>
+                <h1>Weather Dashboard</h1>
+                <p>Real-time weather monitoring system</p>
+            </div>
+
+            <div class="search">
+                <input type="text" id="cityInput"
+                       placeholder="Enter city name">
+                <button onclick="getWeather()">Search</button>
+            </div>
+        </header>
+
+        <section class="weather-card">
+            <div>
+                <p id="city">Chennai, India</p>
+                <h2 id="temperature">--°C</h2>
+                <h3 id="condition">Loading weather...</h3>
+                <p id="date">Weather Information</p>
+            </div>
+            <div class="weather-icon" id="weatherIcon">🌤️</div>
+        </section>
+
+        <h2 class="section-title">Weather Details</h2>
+
+        <section class="details">
+
+            <div class="card">
+                <span>💧</span>
+                <p>Humidity</p>
+                <h2 id="humidity">--%</h2>
+            </div>
+
+            <div class="card">
+                <span>💨</span>
+                <p>Wind Speed</p>
+                <h2 id="wind">-- km/h</h2>
+            </div>
+
+            <div class="card">
+                <span>🌡️</span>
+                <p>Pressure</p>
+                <h2 id="pressure">-- hPa</h2>
+            </div>
+
+            <div class="card">
+                <span>☁️</span>
+                <p>Cloudiness</p>
+                <h2 id="clouds">--%</h2>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">5-Day Forecast</h2>
+
+        <section class="forecast" id="forecast">
+            <p>Search a city to view forecast.</p>
+        </section>
+
+        <footer>
+            Weather Detection Dashboard © 2026
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
